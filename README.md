@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Memox Voice Agent Monitoring Dashboard
 
-## Getting Started
+A modern Voice Agent Monitoring Dashboard built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
-First, run the development server:
+This project visualizes agent performance, call activity, and language distribution using Recharts.
+
+---
+
+## 🚀 Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- Recharts (Data Visualization)
+- Vercel (Deployment)
+
+---
+
+## 📊 Features
+
+### 1️⃣ Dashboard
+- Active Calls KPI
+- Calls Today
+- Average Call Duration
+- Overall Success Rate
+- Active Agents Overview
+- Meetings Booked
+- Language Distribution Bar Chart (Recharts)
+- Active Call Filtering
+
+### 2️⃣ Agents
+- Agent search
+- Filter by status (Active / Idle / Error)
+- Filter by language
+- Sort by total calls
+- Sort by success rate
+- Detailed agent profile view
+
+### 3️⃣ Calls
+- Search by company or contact
+- Filter by sentiment
+- Filter by outcome
+- Sort by call duration
+- Call detail page with transcript timeline
+
+---
+
+## 🏗️ Architecture Decisions
+
+### App Router (Next.js)
+Used App Router for:
+- File-based routing
+- Dynamic routes (`/agents/[id]`, `/calls/[id]`)
+- Cleaner folder structure
+
+### Component-Based Architecture
+Separated logic into reusable components:
+- KPIGrid
+- LanguageChart
+- AgentFilters
+- CallFilters
+- StatusBadge
+- TranscriptTimeline
+
+This improves scalability and maintainability.
+
+### Client vs Server Components
+- Interactive components (filters, charts) use `"use client"`
+- Static pages remain server components where possible
+
+This keeps performance optimized.
+
+### Static Mock Data
+All data is stored in:
+app/lib/data.ts
+This simulates a real backend API.
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone repository
 
 ```bash
+git clone https://github.com/YOUR_USERNAME/memox-dashboard.git
+cd memox-dashboard
+
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
